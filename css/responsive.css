@@ -1,0 +1,41 @@
+/* =====================================================
+   RESPONSIVE — Media Queries Globais (Mobile-First)
+   ===================================================== */
+
+/* ============= TABLET (≥ 768px) ============= */
+@media (min-width: 768px) {
+  .container,
+  .container-narrow {
+    padding-inline: var(--space-xl);
+  }
+
+  .hide-tablet-up { display: none !important; }
+}
+
+/* ============= DESKTOP (≥ 1024px) ============= */
+@media (min-width: 1024px) {
+  .section {
+    padding-block: var(--space-4xl);
+  }
+
+  .hide-desktop-up { display: none !important; }
+}
+
+/* ============= MOBILE-ONLY (< 768px) ============= */
+@media (max-width: 767px) {
+  .hide-mobile { display: none !important; }
+
+  .btn {
+    padding: 12px 22px;
+    font-size: var(--fs-xs);
+  }
+  .btn-lg {
+    padding: 14px 28px;
+    font-size: var(--fs-sm);
+  }
+}
+
+/* ============= TABLET-ONLY ============= */
+@media (max-width: 1023px) {
+  .hide-tablet-down { display: none !important; }
+}

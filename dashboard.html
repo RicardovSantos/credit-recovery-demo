@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Painel do funcionário — Demo Cobranças. Acompanhe KPIs, kanban, devedores e gestão de carteiras." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#6117C4" />
+
+  <title>Dashboard — Demo Cobranças</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%236117C4'/%3E%3Cstop offset='1' stop-color='%2321A8E4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='58%25' font-family='Arial' font-size='34' font-weight='800' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="dash-body">
+
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <div class="dash">
+
+    <!-- ============== SIDEBAR ============== -->
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="Navegação principal do painel">
+      <div class="dash-sidebar__head">
+        <a href="index.html" class="brand" aria-label="Ir para o site Demo">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="8" fill="url(#sg)"/>
+              <path d="M10 20c1.5 1.5 3.5 2.5 6 2.5 3.5 0 6-1.8 6-4.5s-2.5-3.7-6-4.5c-3.5-.8-5-1.5-5-3 0-1.7 1.8-3 4.5-3 2 0 3.7.7 5 2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="sg" x1="0" y1="0" x2="32" y2="32">
+                  <stop offset="0" stop-color="#6117C4"/>
+                  <stop offset="1" stop-color="#21A8E4"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand__name">Demo<span>Cobranças</span></span>
+        </a>
+        <button type="button" class="dash-sidebar__close hide-tablet-up" id="sidebarClose" aria-label="Fechar menu">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="dash-nav" aria-label="Seções do dashboard">
+        <p class="dash-nav__group">Geral</p>
+        <ul role="list">
+          <li><button type="button" class="dash-nav__item is-active" data-view="overview">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            Visão Geral
+          </button></li>
+          <li><button type="button" class="dash-nav__item" data-view="kanban">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="18" rx="1"/><rect x="11" y="3" width="6" height="11" rx="1"/><rect x="19" y="3" width="2" height="7" rx="1"/></svg>
+            Kanban de Cobranças
+            <span class="dash-nav__badge">142</span>
+          </button></li>
+        </ul>
+
+        <p class="dash-nav__group">Operação</p>
+        <ul role="list">
+          <li><button type="button" class="dash-nav__item" data-view="devedores">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Devedores
+          </button></li>
+          <li><button type="button" class="dash-nav__item" data-view="dividas">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8M12 18V6"/></svg>
+            Dívidas
+          </button></li>
+          <li><button type="button" class="dash-nav__item" data-view="acordos">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M11 17H7a5 5 0 0 1 0-10h4M13 7h4a5 5 0 0 1 0 10h-4M8 12h8"/></svg>
+            Acordos
+          </button></li>
+          <li><button type="button" class="dash-nav__item" data-view="promessas">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Promessas
+          </button></li>
+          <li><button type="button" class="dash-nav__item" data-view="carteiras">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M16 14h2"/></svg>
+            Carteiras
+          </button></li>
+          <li><button type="button" class="dash-nav__item" data-view="empresas">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-9h6v9"/></svg>
+            Empresas Credoras
+          </button></li>
+          <li><button type="button" class="dash-nav__item" data-view="funcionarios">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            Funcionários
+          </button></li>
+        </ul>
+
+        <p class="dash-nav__group">Financeiro</p>
+        <ul role="list">
+          <li><button type="button" class="dash-nav__item" data-view="repasses">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Repasses & Êxito
+          </button></li>
+        </ul>
+
+        <p class="dash-nav__group">Análise</p>
+        <ul role="list">
+          <li><button type="button" class="dash-nav__item" data-view="relatorios">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            Relatórios
+          </button></li>
+          <li><button type="button" class="dash-nav__item" data-view="auditoria">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13l2 2 4-4"/></svg>
+            Auditoria & Logs
+          </button></li>
+          <li><button type="button" class="dash-nav__item" data-view="configuracoes">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            Configurações
+          </button></li>
+        </ul>
+      </nav>
+
+      <div class="dash-sidebar__foot">
+        <div class="dash-user">
+          <span class="avatar">RC</span>
+          <div>
+            <strong>Rafael Costa</strong>
+            <small>Cobrador Sênior</small>
+          </div>
+        </div>
+        <a href="login.html" class="dash-logout" title="Sair">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============== TOPBAR + MAIN ============== -->
+    <div class="dash-main">
+
+      <header class="dash-topbar" role="banner">
+        <button type="button" class="dash-topbar__menu hide-tablet-up" id="sidebarOpen" aria-label="Abrir menu">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+
+        <div class="dash-topbar__title">
+          <h1 id="viewTitle">Visão Geral</h1>
+          <p id="viewSubtitle">Acompanhe a performance da sua operação</p>
+        </div>
+
+        <div class="dash-topbar__actions">
+          <div class="search-input dash-topbar__search hide-mobile" id="globalSearch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="search" id="globalSearchInput" placeholder="Buscar dívidas, devedores, acordos..." autocomplete="off" />
+            <div class="search-dropdown" id="searchDropdown" role="listbox" aria-label="Resultados da busca"></div>
+          </div>
+
+          <!-- Quick actions (+) -->
+          <div class="topbar-dropdown" data-topbar-dropdown="quick">
+            <button type="button" class="dash-topbar__icon-btn tooltip" data-tooltip="Ações rápidas" aria-label="Ações rápidas" data-dropdown-trigger>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="topbar-dropdown__panel" role="menu" aria-label="Ações rápidas">
+              <header class="topbar-dropdown__head">
+                <strong>Criar rapidamente</strong>
+              </header>
+              <ul role="list">
+                <li><button type="button" class="quick-item" data-modal-open="modalDivida"><span style="background:rgba(97,23,196,0.1);color:#6117C4"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8M12 18V6"/></svg></span><div><strong>Nova Dívida</strong><small>Registrar dívida na carteira</small></div></button></li>
+                <li><button type="button" class="quick-item" data-modal-open="modalDevedor"><span style="background:rgba(33,168,228,0.1);color:#21A8E4"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg></span><div><strong>Novo Devedor</strong><small>Cadastrar pessoa ou empresa</small></div></button></li>
+                <li><button type="button" class="quick-item" data-modal-open="modalAcordo"><span style="background:rgba(245,158,11,0.1);color:#f59e0b"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 17H7a5 5 0 0 1 0-10h4M13 7h4a5 5 0 0 1 0 10h-4M8 12h8"/></svg></span><div><strong>Novo Acordo</strong><small>Firmar acordo com devedor</small></div></button></li>
+                <li><button type="button" class="quick-item" data-modal-open="modalEmpresa"><span style="background:rgba(22,163,74,0.1);color:#16a34a"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-9h6v9"/></svg></span><div><strong>Nova Empresa</strong><small>Cadastrar empresa-credora</small></div></button></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Notificações -->
+          <div class="topbar-dropdown" data-topbar-dropdown="notif">
+            <button type="button" class="dash-topbar__icon-btn tooltip" data-tooltip="Notificações" aria-label="Notificações" data-dropdown-trigger>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="dash-topbar__dot" id="notifBadge">5</span>
+            </button>
+            <div class="topbar-dropdown__panel topbar-dropdown__panel--wide" role="menu" aria-label="Notificações">
+              <header class="topbar-dropdown__head">
+                <strong>Notificações</strong>
+                <button type="button" class="topbar-dropdown__action" id="markAllRead">Marcar todas como lidas</button>
+              </header>
+              <ul class="notif-list" id="notifList" role="list"></ul>
+              <footer class="topbar-dropdown__foot">
+                <button type="button" class="btn btn-ghost btn-sm" data-go-view="auditoria">Ver todas</button>
+              </footer>
+            </div>
+          </div>
+
+          <!-- Alertas -->
+          <div class="topbar-dropdown" data-topbar-dropdown="alert">
+            <button type="button" class="dash-topbar__icon-btn tooltip" data-tooltip="Alertas críticos" aria-label="Alertas críticos" data-dropdown-trigger>
+              <svg class="icon" viewBox="0 0 24 24"><path d="m10.29 3.86-8.4 14.55A2 2 0 0 0 3.6 21.4h16.8a2 2 0 0 0 1.71-2.99L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+              <span class="dash-topbar__dot dash-topbar__dot--warn" id="alertBadge">2</span>
+            </button>
+            <div class="topbar-dropdown__panel topbar-dropdown__panel--wide" role="menu" aria-label="Alertas">
+              <header class="topbar-dropdown__head">
+                <strong>Alertas críticos</strong>
+              </header>
+              <ul class="notif-list" id="alertList" role="list"></ul>
+              <footer class="topbar-dropdown__foot">
+                <button type="button" class="btn btn-ghost btn-sm" data-go-view="promessas">Ver promessas</button>
+              </footer>
+            </div>
+          </div>
+
+          <!-- Tema escuro -->
+          <button type="button" class="dash-topbar__icon-btn theme-toggle" id="themeToggle" aria-label="Ativar tema escuro" aria-pressed="false">
+            <svg class="icon theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            <svg class="icon theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+
+          <div class="dash-topbar__divider"></div>
+
+          <!-- Perfil -->
+          <div class="topbar-dropdown" data-topbar-dropdown="profile">
+            <button type="button" class="dash-topbar__user" data-dropdown-trigger>
+              <span class="avatar avatar-sm">RC</span>
+              <span class="hide-mobile">
+                <strong>Rafael Costa</strong>
+                <small>Cobrador Sênior</small>
+              </span>
+              <svg class="icon icon-sm hide-mobile" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="topbar-dropdown__panel topbar-dropdown__panel--right" role="menu" aria-label="Menu do perfil">
+              <header class="topbar-dropdown__head topbar-dropdown__head--profile">
+                <span class="avatar avatar-lg">RC</span>
+                <div>
+                  <strong>Rafael Costa</strong>
+                  <small>rafael.costa@demo-cobrancas.example</small>
+                  <span class="badge badge-primary" style="margin-top:6px">Cobrador Sênior</span>
+                </div>
+              </header>
+              <ul class="profile-menu" role="list">
+                <li><button type="button" data-go-view="configuracoes"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg> Meu perfil</button></li>
+                <li><button type="button" data-go-view="configuracoes"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg> Configurações</button></li>
+                <li><button type="button"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg> Central de ajuda</button></li>
+                <li class="profile-menu__sep"></li>
+                <li><a href="login.html" class="profile-menu__logout"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Sair</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="dash-content" role="main">
+
+        <!-- ===================================================
+             VIEW 1: VISÃO GERAL
+             =================================================== -->
+        <section class="dash-view is-active" data-view-content="overview" aria-label="Visão geral">
+
+          <!-- KPI cards -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-card__head">
+                <span class="kpi-card__icon kpi-card__icon--primary">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </span>
+                <span class="badge badge-success">+12.4%</span>
+              </div>
+              <p class="kpi-card__label">Total Recuperado (mês)</p>
+              <strong class="kpi-card__value">R$ 1.842.730</strong>
+              <small class="kpi-card__hint">vs. R$ 1.638.512 no mês anterior</small>
+              <div class="kpi-card__sparkline" aria-hidden="true">
+                <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+                  <polyline points="0,22 10,18 20,20 30,15 40,17 50,12 60,14 70,8 80,10 90,5 100,7" fill="none" stroke="#6117C4" stroke-width="2" stroke-linecap="round"/>
+                  <polyline points="0,22 10,18 20,20 30,15 40,17 50,12 60,14 70,8 80,10 90,5 100,7 100,30 0,30" fill="rgba(97,23,196,0.12)" stroke="none"/>
+                </svg>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-card__head">
+                <span class="kpi-card__icon kpi-card__icon--info">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                </span>
+                <span class="badge badge-success">+3.1pp</span>
+              </div>
+              <p class="kpi-card__label">Taxa de Êxito Média</p>
+              <strong class="kpi-card__value">67<span style="font-size:.55em">%</span></strong>
+              <small class="kpi-card__hint">Acima da meta (62%)</small>
+              <div class="kpi-card__sparkline" aria-hidden="true">
+                <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+                  <polyline points="0,18 12,16 24,17 36,12 48,14 60,10 72,11 84,7 100,9" fill="none" stroke="#21A8E4" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-card__head">
+                <span class="kpi-card__icon kpi-card__icon--warning">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M11 17H7a5 5 0 0 1 0-10h4M13 7h4a5 5 0 0 1 0 10h-4M8 12h8"/></svg>
+                </span>
+                <span class="badge badge-warning">+8</span>
+              </div>
+              <p class="kpi-card__label">Acordos Ativos</p>
+              <strong class="kpi-card__value">284</strong>
+              <small class="kpi-card__hint">28 fechados esta semana</small>
+              <div class="kpi-card__sparkline" aria-hidden="true">
+                <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+                  <polyline points="0,20 14,18 28,16 42,17 56,13 70,15 84,11 100,12" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-card__head">
+                <span class="kpi-card__icon kpi-card__icon--danger">
+                  <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                </span>
+                <span class="badge badge-danger">-4</span>
+              </div>
+              <p class="kpi-card__label">Promessas Pendentes</p>
+              <strong class="kpi-card__value">47</strong>
+              <small class="kpi-card__hint">12 vencendo nos próximos 3 dias</small>
+              <div class="kpi-card__sparkline" aria-hidden="true">
+                <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+                  <polyline points="0,10 14,12 28,9 42,15 56,13 70,18 84,16 100,20" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </article>
+          </div>
+
+          <!-- Charts + actions -->
+          <div class="overview-grid">
+
+            <article class="dash-card overview-chart">
+              <header class="dash-card__head">
+                <div>
+                  <h3>Recuperação dos últimos 6 meses</h3>
+                  <p>Valor recuperado vs. meta mensal</p>
+                </div>
+                <div class="tabs">
+                  <button type="button" class="tab is-active">6M</button>
+                  <button type="button" class="tab">YTD</button>
+                  <button type="button" class="tab">12M</button>
+                </div>
+              </header>
+              <div class="bar-chart" aria-label="Gráfico de barras de recuperação mensal">
+                <div class="bar-chart__row">
+                  <span class="bar-chart__label">Dez</span>
+                  <div class="bar-chart__bars">
+                    <div class="bar-chart__bar" style="--w:62%"><span>R$ 1.18M</span></div>
+                    <div class="bar-chart__bar bar-chart__bar--meta" style="--w:75%"></div>
+                  </div>
+                </div>
+                <div class="bar-chart__row">
+                  <span class="bar-chart__label">Jan</span>
+                  <div class="bar-chart__bars">
+                    <div class="bar-chart__bar" style="--w:71%"><span>R$ 1.34M</span></div>
+                    <div class="bar-chart__bar bar-chart__bar--meta" style="--w:75%"></div>
+                  </div>
+                </div>
+                <div class="bar-chart__row">
+                  <span class="bar-chart__label">Fev</span>
+                  <div class="bar-chart__bars">
+                    <div class="bar-chart__bar" style="--w:78%"><span>R$ 1.46M</span></div>
+                    <div class="bar-chart__bar bar-chart__bar--meta" style="--w:75%"></div>
+                  </div>
+                </div>
+                <div class="bar-chart__row">
+                  <span class="bar-chart__label">Mar</span>
+                  <div class="bar-chart__bars">
+                    <div class="bar-chart__bar" style="--w:84%"><span>R$ 1.58M</span></div>
+                    <div class="bar-chart__bar bar-chart__bar--meta" style="--w:80%"></div>
+                  </div>
+                </div>
+                <div class="bar-chart__row">
+                  <span class="bar-chart__label">Abr</span>
+                  <div class="bar-chart__bars">
+                    <div class="bar-chart__bar" style="--w:87%"><span>R$ 1.64M</span></div>
+                    <div class="bar-chart__bar bar-chart__bar--meta" style="--w:80%"></div>
+                  </div>
+                </div>
+                <div class="bar-chart__row">
+                  <span class="bar-chart__label">Mai</span>
+                  <div class="bar-chart__bars">
+                    <div class="bar-chart__bar bar-chart__bar--current" style="--w:97%"><span>R$ 1.84M</span></div>
+                    <div class="bar-chart__bar bar-chart__bar--meta" style="--w:85%"></div>
+                  </div>
+                </div>
+              </div>
+              <footer class="bar-chart__legend">
+                <span><i style="background:var(--gradient-brand)"></i> Recuperado</span>
+                <span><i style="background:var(--color-border-strong)"></i> Meta</span>
+              </footer>
+            </article>
+
+            <article class="dash-card overview-funnel">
+              <header class="dash-card__head">
+                <div>
+                  <h3>Funil de Cobrança</h3>
+                  <p>Conversão por estágio (mês)</p>
+                </div>
+              </header>
+              <ul class="funnel" role="list">
+                <li class="funnel__step" style="--w:100%">
+                  <span class="funnel__bar"></span>
+                  <span class="funnel__label">Novos</span>
+                  <strong>1.842</strong>
+                </li>
+                <li class="funnel__step" style="--w:78%">
+                  <span class="funnel__bar"></span>
+                  <span class="funnel__label">Em Contato</span>
+                  <strong>1.437</strong>
+                </li>
+                <li class="funnel__step" style="--w:54%">
+                  <span class="funnel__bar"></span>
+                  <span class="funnel__label">Negociando</span>
+                  <strong>995</strong>
+                </li>
+                <li class="funnel__step" style="--w:36%">
+                  <span class="funnel__bar"></span>
+                  <span class="funnel__label">Acordo</span>
+                  <strong>663</strong>
+                </li>
+                <li class="funnel__step" style="--w:24%">
+                  <span class="funnel__bar"></span>
+                  <span class="funnel__label">Pago</span>
+                  <strong>442</strong>
+                </li>
+              </ul>
+            </article>
+
+          </div>
+
+          <!-- Mini-Kanban + Calendário -->
+          <div class="overview-grid overview-grid--wide">
+
+            <article class="dash-card overview-mini-kanban">
+              <header class="dash-card__head">
+                <div>
+                  <h3>Quadro de Cobranças</h3>
+                  <p>Atalho rápido — clique num card para ver detalhes</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-go-view="kanban">
+                  Abrir kanban completo
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </button>
+              </header>
+              <div class="kanban kanban--mini" id="overviewKanban">
+                <!-- populado via JS -->
+              </div>
+            </article>
+
+            <article class="dash-card overview-calendar">
+              <header class="dash-card__head">
+                <div>
+                  <h3>Próximas atividades</h3>
+                  <p>Maio · 2025</p>
+                </div>
+              </header>
+              <div class="calendar-mini" id="calendarMini">
+                <!-- populado via JS -->
+              </div>
+              <ul class="agenda" id="agendaList" role="list">
+                <!-- populado via JS -->
+              </ul>
+            </article>
+
+          </div>
+
+          <!-- Movimentações + Top cobradores -->
+          <div class="overview-grid">
+
+            <article class="dash-card movimentacoes">
+              <header class="dash-card__head">
+                <div>
+                  <h3>Últimas Movimentações</h3>
+                  <p>Todos os eventos do dia</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm">Ver todas</button>
+              </header>
+              <ul class="timeline" role="list" id="movimentacoesList">
+                <!-- populado via JS (mock-data) -->
+              </ul>
+            </article>
+
+            <article class="dash-card top-cobradores">
+              <header class="dash-card__head">
+                <div>
+                  <h3>Top Cobradores</h3>
+                  <p>Ranking do mês</p>
+                </div>
+              </header>
+              <ul class="ranking" role="list">
+                <li>
+                  <span class="ranking__pos">1</span>
+                  <span class="avatar avatar-sm">JS</span>
+                  <div class="ranking__info">
+                    <strong>Juliana Souza</strong>
+                    <small>R$ 384.500 recuperados</small>
+                  </div>
+                  <span class="badge badge-success">Top</span>
+                </li>
+                <li>
+                  <span class="ranking__pos">2</span>
+                  <span class="avatar avatar-sm" style="background:linear-gradient(135deg,#21A8E4,#6117C4)">RC</span>
+                  <div class="ranking__info">
+                    <strong>Rafael Costa</strong>
+                    <small>R$ 312.840 recuperados</small>
+                  </div>
+                </li>
+                <li>
+                  <span class="ranking__pos">3</span>
+                  <span class="avatar avatar-sm" style="background:linear-gradient(135deg,#f59e0b,#dc2626)">CM</span>
+                  <div class="ranking__info">
+                    <strong>Carla Mendes</strong>
+                    <small>R$ 268.130 recuperados</small>
+                  </div>
+                </li>
+                <li>
+                  <span class="ranking__pos">4</span>
+                  <span class="avatar avatar-sm" style="background:linear-gradient(135deg,#16a34a,#21A8E4)">PR</span>
+                  <div class="ranking__info">
+                    <strong>Pedro Ramos</strong>
+                    <small>R$ 219.800 recuperados</small>
+                  </div>
+                </li>
+                <li>
+                  <span class="ranking__pos">5</span>
+                  <span class="avatar avatar-sm" style="background:linear-gradient(135deg,#dc2626,#6117C4)">LM</span>
+                  <div class="ranking__info">
+                    <strong>Larissa Marques</strong>
+                    <small>R$ 187.420 recuperados</small>
+                  </div>
+                </li>
+              </ul>
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- ===================================================
+             VIEW 2: KANBAN
+             =================================================== -->
+        <section class="dash-view" data-view-content="kanban" aria-label="Kanban de cobranças">
+          <header class="dash-card__head dash-view__head">
+            <div class="dash-view__filters">
+              <div class="search-input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" placeholder="Buscar no kanban..." />
+              </div>
+              <select class="field-select" aria-label="Filtro por carteira" style="max-width:200px">
+                <option>Todas as carteiras</option>
+                <option>Vertex Bank — Cartões</option>
+                <option>NEXUS Logística — Boletos</option>
+                <option>Tech Distribuidora — B2B</option>
+                <option>BlueDist — Atacado</option>
+              </select>
+              <select class="field-select" aria-label="Filtro por prioridade" style="max-width:160px">
+                <option>Todas prioridades</option>
+                <option>Urgente</option>
+                <option>Alta</option>
+                <option>Média</option>
+                <option>Baixa</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-gradient btn-sm" id="newKanbanCard">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Nova Dívida
+            </button>
+          </header>
+
+          <div class="kanban" id="kanban">
+            <!-- populado via JS -->
+          </div>
+        </section>
+
+        <!-- ===================================================
+             VIEW 3: DEVEDORES (CRUD)
+             =================================================== -->
+        <section class="dash-view" data-view-content="devedores" aria-label="Gestão de devedores">
+          <header class="dash-view__head">
+            <div class="dash-view__filters">
+              <div class="search-input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" placeholder="Buscar por nome, CPF ou e-mail..." />
+              </div>
+              <select class="field-select" aria-label="Tipo" style="max-width:140px">
+                <option>Todos</option>
+                <option>Pessoa Física</option>
+                <option>Pessoa Jurídica</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-gradient btn-sm" data-modal-open="modalDevedor">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Novo Devedor
+            </button>
+          </header>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Devedor</th>
+                  <th>Documento</th>
+                  <th>Contato</th>
+                  <th>Cidade/UF</th>
+                  <th>Dívidas</th>
+                  <th>Valor em aberto</th>
+                  <th>Score</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="devedoresTable">
+                <!-- populado via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===================================================
+             VIEW 4: DÍVIDAS
+             =================================================== -->
+        <section class="dash-view" data-view-content="dividas" aria-label="Gestão de dívidas">
+          <header class="dash-view__head">
+            <div class="dash-view__filters">
+              <div class="search-input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" placeholder="Buscar dívidas..." />
+              </div>
+              <select class="field-select" aria-label="Status" style="max-width:160px">
+                <option>Todos os status</option>
+                <option>Em cobrança</option>
+                <option>Em negociação</option>
+                <option>Acordo</option>
+                <option>Paga</option>
+                <option>Jurídico</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-gradient btn-sm" data-modal-open="modalDivida">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Nova Dívida
+            </button>
+          </header>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Protocolo</th>
+                  <th>Devedor</th>
+                  <th>Empresa</th>
+                  <th>Valor</th>
+                  <th>Vencimento</th>
+                  <th>Idade</th>
+                  <th>Prioridade</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="dividasTable">
+                <!-- populado via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===================================================
+             VIEW 5: ACORDOS
+             =================================================== -->
+        <section class="dash-view" data-view-content="acordos" aria-label="Gestão de acordos">
+          <header class="dash-view__head">
+            <div class="dash-view__filters">
+              <div class="search-input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" placeholder="Buscar acordos..." />
+              </div>
+              <select class="field-select" aria-label="Tipo" style="max-width:160px">
+                <option>Todos os tipos</option>
+                <option>À vista</option>
+                <option>Parcelado</option>
+                <option>Dação de bens</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-gradient btn-sm" data-modal-open="modalAcordo">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Novo Acordo
+            </button>
+          </header>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>#Acordo</th>
+                  <th>Devedor</th>
+                  <th>Tipo</th>
+                  <th>Valor Total</th>
+                  <th>Desconto</th>
+                  <th>Parcelas</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="acordosTable">
+                <!-- populado via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===================================================
+             VIEW 6: EMPRESAS CREDORAS
+             =================================================== -->
+        <section class="dash-view" data-view-content="empresas" aria-label="Gestão de empresas credoras">
+          <header class="dash-view__head">
+            <div class="dash-view__filters">
+              <div class="search-input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" placeholder="Buscar empresas..." />
+              </div>
+            </div>
+            <button type="button" class="btn btn-gradient btn-sm" data-modal-open="modalEmpresa">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Nova Empresa
+            </button>
+          </header>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Empresa</th>
+                  <th>CNPJ</th>
+                  <th>Cidade/UF</th>
+                  <th>Carteiras</th>
+                  <th>Total em aberto</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="empresasTable">
+                <!-- populado via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===================================================
+             VIEW 7: FUNCIONÁRIOS
+             =================================================== -->
+        <section class="dash-view" data-view-content="funcionarios" aria-label="Gestão de funcionários">
+          <header class="dash-view__head">
+            <div class="dash-view__filters">
+              <div class="search-input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" placeholder="Buscar funcionários..." />
+              </div>
+              <select class="field-select" aria-label="Cargo" style="max-width:180px">
+                <option>Todos os cargos</option>
+                <option>Cobrador</option>
+                <option>Cobrador Sênior</option>
+                <option>Negociador</option>
+                <option>Supervisor</option>
+                <option>Gestor</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-gradient btn-sm" data-modal-open="modalFuncionario">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Novo Funcionário
+            </button>
+          </header>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Funcionário</th>
+                  <th>Cargo</th>
+                  <th>E-mail</th>
+                  <th>Carteiras</th>
+                  <th>Recuperado (mês)</th>
+                  <th>Performance</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="funcionariosTable">
+                <!-- populado via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===================================================
+             VIEW: PROMESSAS DE PAGAMENTO
+             =================================================== -->
+        <section class="dash-view" data-view-content="promessas" aria-label="Promessas de pagamento">
+          <header class="dash-view__head">
+            <div class="dash-view__filters">
+              <div class="search-input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" placeholder="Buscar promessas..." />
+              </div>
+              <select class="field-select" aria-label="Status" style="max-width:160px">
+                <option>Todos os status</option>
+                <option>Pendente</option>
+                <option>Cumprida</option>
+                <option>Quebrada</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-gradient btn-sm">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Nova Promessa
+            </button>
+          </header>
+
+          <div class="kpi-grid kpi-grid--small">
+            <article class="kpi-card kpi-card--mini">
+              <span class="kpi-card__label">Pendentes</span>
+              <strong class="kpi-card__value">47</strong>
+              <small style="color:var(--color-warning)">12 vencendo em 3 dias</small>
+            </article>
+            <article class="kpi-card kpi-card--mini">
+              <span class="kpi-card__label">Cumpridas (mês)</span>
+              <strong class="kpi-card__value">128</strong>
+              <small style="color:var(--color-success)">+18% vs mês anterior</small>
+            </article>
+            <article class="kpi-card kpi-card--mini">
+              <span class="kpi-card__label">Quebradas (mês)</span>
+              <strong class="kpi-card__value">23</strong>
+              <small style="color:var(--color-danger)">15% de quebra</small>
+            </article>
+            <article class="kpi-card kpi-card--mini">
+              <span class="kpi-card__label">Valor pendente</span>
+              <strong class="kpi-card__value" style="font-size:var(--fs-lg)">R$ 184.530</strong>
+              <small>Em 47 promessas ativas</small>
+            </article>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Devedor</th>
+                  <th>Protocolo</th>
+                  <th>Valor</th>
+                  <th>Promessa</th>
+                  <th>Limite</th>
+                  <th>Funcionário</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="promessasTable"><!-- via JS --></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===================================================
+             VIEW: CARTEIRAS
+             =================================================== -->
+        <section class="dash-view" data-view-content="carteiras" aria-label="Carteiras">
+          <header class="dash-view__head">
+            <div class="dash-view__filters">
+              <div class="search-input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" placeholder="Buscar carteiras..." />
+              </div>
+              <select class="field-select" aria-label="Status" style="max-width:160px">
+                <option>Todos</option>
+                <option>Em cobrança</option>
+                <option>Encerrada</option>
+                <option>Suspensa</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-gradient btn-sm">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Nova Carteira
+            </button>
+          </header>
+
+          <div class="cards-grid" id="carteirasGrid"><!-- via JS --></div>
+        </section>
+
+        <!-- ===================================================
+             VIEW: REPASSES & ÊXITO
+             =================================================== -->
+        <section class="dash-view" data-view-content="repasses" aria-label="Repasses e Taxa de Êxito">
+          <header class="dash-view__head">
+            <div class="dash-view__filters">
+              <div class="search-input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" placeholder="Buscar repasses..." />
+              </div>
+              <select class="field-select" aria-label="Status" style="max-width:160px">
+                <option>Todos os status</option>
+                <option>Calculado</option>
+                <option>Aprovado</option>
+                <option>Pago</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-gradient btn-sm">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Exportar relatório
+            </button>
+          </header>
+
+          <div class="kpi-grid kpi-grid--small">
+            <article class="kpi-card kpi-card--mini">
+              <span class="kpi-card__label">Bruto recuperado (mês)</span>
+              <strong class="kpi-card__value" style="font-size:var(--fs-xl)">R$ 1.842.730</strong>
+              <small style="color:var(--color-success)">+12.4% vs mês anterior</small>
+            </article>
+            <article class="kpi-card kpi-card--mini">
+              <span class="kpi-card__label">Taxa de Êxito Demo</span>
+              <strong class="kpi-card__value" style="font-size:var(--fs-xl); background:var(--gradient-brand); -webkit-background-clip:text; background-clip:text; color:transparent">R$ 312.840</strong>
+              <small>17% médio aplicado</small>
+            </article>
+            <article class="kpi-card kpi-card--mini">
+              <span class="kpi-card__label">Repassado a credores</span>
+              <strong class="kpi-card__value" style="font-size:var(--fs-xl)">R$ 1.529.890</strong>
+              <small style="color:var(--color-info)">7 repasses processados</small>
+            </article>
+            <article class="kpi-card kpi-card--mini">
+              <span class="kpi-card__label">A pagar (pendente)</span>
+              <strong class="kpi-card__value" style="font-size:var(--fs-xl)">R$ 82.484</strong>
+              <small style="color:var(--color-warning)">2 repasses aguardando</small>
+            </article>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Repasse</th>
+                  <th>Empresa</th>
+                  <th>Período</th>
+                  <th>Bruto</th>
+                  <th>Taxa Êxito</th>
+                  <th>Líquido</th>
+                  <th>NF</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="repassesTable"><!-- via JS --></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===================================================
+             VIEW 8: RELATÓRIOS
+             =================================================== -->
+        <section class="dash-view" data-view-content="relatorios" aria-label="Relatórios">
+          <div class="report-grid">
+            <article class="report-card">
+              <span class="report-card__icon" style="background:rgba(97,23,196,0.1);color:#6117C4">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              </span>
+              <h3>Repasses</h3>
+              <p>Histórico de repasses por empresa, período e valor.</p>
+              <button type="button" class="btn btn-secondary btn-sm">Gerar relatório</button>
+            </article>
+            <article class="report-card">
+              <span class="report-card__icon" style="background:rgba(33,168,228,0.1);color:#21A8E4">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              </span>
+              <h3>Performance Operacional</h3>
+              <p>Indicadores por cobrador, taxa de êxito e tempo de fechamento.</p>
+              <button type="button" class="btn btn-secondary btn-sm">Gerar relatório</button>
+            </article>
+            <article class="report-card">
+              <span class="report-card__icon" style="background:rgba(22,163,74,0.1);color:#16a34a">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </span>
+              <h3>Aging de Carteira</h3>
+              <p>Distribuição das dívidas por idade — 30, 60, 90, 180+ dias.</p>
+              <button type="button" class="btn btn-secondary btn-sm">Gerar relatório</button>
+            </article>
+            <article class="report-card">
+              <span class="report-card__icon" style="background:rgba(245,158,11,0.1);color:#f59e0b">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+              </span>
+              <h3>Promessas e SLA</h3>
+              <p>Cumprimento de promessas, SLA por canal e taxa de quebra.</p>
+              <button type="button" class="btn btn-secondary btn-sm">Gerar relatório</button>
+            </article>
+            <article class="report-card">
+              <span class="report-card__icon" style="background:rgba(220,38,38,0.1);color:#dc2626">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="m12 1 3 6 6 1-4.5 4.5L18 19l-6-3-6 3 1.5-6.5L3 8l6-1z"/></svg>
+              </span>
+              <h3>Jurídico &amp; Protestos</h3>
+              <p>Casos em fase judicial, ações em curso e custos envolvidos.</p>
+              <button type="button" class="btn btn-secondary btn-sm">Gerar relatório</button>
+            </article>
+            <article class="report-card">
+              <span class="report-card__icon" style="background:rgba(99,102,241,0.1);color:#6366f1">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </span>
+              <h3>Liquidações &amp; Recebimentos</h3>
+              <p>Detalhamento de cada liquidação por forma de pagamento.</p>
+              <button type="button" class="btn btn-secondary btn-sm">Gerar relatório</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================
+             VIEW: AUDITORIA
+             =================================================== -->
+        <section class="dash-view" data-view-content="auditoria" aria-label="Auditoria e logs">
+          <header class="dash-view__head">
+            <div class="dash-view__filters">
+              <div class="search-input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" placeholder="Buscar logs..." />
+              </div>
+              <select class="field-select" aria-label="Ação" style="max-width:160px">
+                <option>Todas as ações</option>
+                <option>INSERT</option>
+                <option>UPDATE</option>
+                <option>DELETE</option>
+              </select>
+              <select class="field-select" aria-label="Tabela" style="max-width:180px">
+                <option>Todas as tabelas</option>
+                <option>dividas</option>
+                <option>acordos</option>
+                <option>devedores</option>
+                <option>repasses</option>
+                <option>eventos_cobranca</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Exportar logs
+            </button>
+          </header>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Data / Hora</th>
+                  <th>Usuário</th>
+                  <th>Ação</th>
+                  <th>Tabela</th>
+                  <th>Registro</th>
+                  <th>Detalhe</th>
+                  <th>IP</th>
+                </tr>
+              </thead>
+              <tbody id="auditoriaTable"><!-- via JS --></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===================================================
+             VIEW 9: CONFIGURAÇÕES
+             =================================================== -->
+        <section class="dash-view" data-view-content="configuracoes" aria-label="Configurações">
+
+          <div class="tabs" style="margin-bottom: var(--space-lg)">
+            <button type="button" class="tab is-active" data-conftab="perfil">Perfil</button>
+            <button type="button" class="tab" data-conftab="empresa">Empresa</button>
+            <button type="button" class="tab" data-conftab="permissoes">Permissões</button>
+            <button type="button" class="tab" data-conftab="sistema">Sistema</button>
+          </div>
+
+          <article class="dash-card config-panel" data-conftab-content="perfil">
+            <header class="dash-card__head">
+              <div><h3>Meu perfil</h3><p>Atualize seus dados pessoais e contato</p></div>
+            </header>
+
+            <div class="config-form">
+              <div class="config-form__avatar">
+                <span class="avatar avatar-xl">RC</span>
+                <div>
+                  <strong>Rafael Costa</strong>
+                  <small>Cobrador Sênior · Desde 12/03/2022</small>
+                  <button type="button" class="btn btn-secondary btn-sm" style="margin-top:8px">Alterar foto</button>
+                </div>
+              </div>
+
+              <div class="config-grid">
+                <div class="field"><label class="field-label">Nome completo</label><input class="field-input" type="text" value="Rafael Costa Silva" /></div>
+                <div class="field"><label class="field-label">E-mail</label><input class="field-input" type="email" value="rafael.costa@demo-cobrancas.example" /></div>
+                <div class="field"><label class="field-label">Telefone</label><input class="field-input" type="tel" value="(11) 99876-5432" /></div>
+                <div class="field"><label class="field-label">CPF</label><input class="field-input" type="text" value="123.456.789-00" /></div>
+                <div class="field"><label class="field-label">Cidade</label><input class="field-input" type="text" value="São Paulo" /></div>
+                <div class="field"><label class="field-label">Estado</label><input class="field-input" type="text" value="SP" /></div>
+              </div>
+              <div style="display:flex; gap: 8px; justify-content: flex-end; margin-top: var(--space-md)">
+                <button type="button" class="btn btn-ghost">Cancelar</button>
+                <button type="button" class="btn btn-primary">Salvar alterações</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dash-card config-panel hidden" data-conftab-content="empresa">
+            <header class="dash-card__head"><div><h3>Dados da empresa</h3><p>Informações da Demo Cobranças</p></div></header>
+            <div class="config-grid">
+              <div class="field"><label class="field-label">Razão social</label><input class="field-input" value="Demo Recuperação de Crédito Ltda" /></div>
+              <div class="field"><label class="field-label">Nome fantasia</label><input class="field-input" value="Demo Cobranças" /></div>
+              <div class="field"><label class="field-label">CNPJ</label><input class="field-input" value="12.345.678/0001-90" /></div>
+              <div class="field"><label class="field-label">Inscrição estadual</label><input class="field-input" value="123.456.789.012" /></div>
+              <div class="field"><label class="field-label">Endereço</label><input class="field-input" value="Av. Paulista, 1000 — Bela Vista" /></div>
+              <div class="field"><label class="field-label">CEP</label><input class="field-input" value="01310-100" /></div>
+            </div>
+          </article>
+
+          <article class="dash-card config-panel hidden" data-conftab-content="permissoes">
+            <header class="dash-card__head"><div><h3>Permissões</h3><p>Controle de acesso por perfil</p></div></header>
+            <div class="permissions">
+              <div class="permission-row"><strong>Visualizar dashboard</strong><label class="switch"><input type="checkbox" checked><span></span></label></div>
+              <div class="permission-row"><strong>Editar dívidas</strong><label class="switch"><input type="checkbox" checked><span></span></label></div>
+              <div class="permission-row"><strong>Criar acordos</strong><label class="switch"><input type="checkbox" checked><span></span></label></div>
+              <div class="permission-row"><strong>Aprovar repasses</strong><label class="switch"><input type="checkbox"><span></span></label></div>
+              <div class="permission-row"><strong>Gerenciar funcionários</strong><label class="switch"><input type="checkbox"><span></span></label></div>
+              <div class="permission-row"><strong>Acesso a relatórios financeiros</strong><label class="switch"><input type="checkbox" checked><span></span></label></div>
+              <div class="permission-row"><strong>Excluir registros</strong><label class="switch"><input type="checkbox"><span></span></label></div>
+            </div>
+          </article>
+
+          <article class="dash-card config-panel hidden" data-conftab-content="sistema">
+            <header class="dash-card__head"><div><h3>Sistema</h3><p>Preferências e integrações</p></div></header>
+            <div class="permissions">
+              <div class="permission-row"><strong>Notificações por e-mail</strong><label class="switch"><input type="checkbox" checked><span></span></label></div>
+              <div class="permission-row"><strong>Notificações push</strong><label class="switch"><input type="checkbox" checked><span></span></label></div>
+              <div class="permission-row"><strong>Tema escuro automático</strong><label class="switch"><input type="checkbox"><span></span></label></div>
+              <div class="permission-row"><strong>Integração WhatsApp Business</strong><label class="switch"><input type="checkbox" checked><span></span></label></div>
+              <div class="permission-row"><strong>Backup diário automático</strong><label class="switch"><input type="checkbox" checked><span></span></label></div>
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ============== MODAIS ============== -->
+  <div class="modal-overlay" data-modal="modalDevedor" role="dialog" aria-modal="true" aria-labelledby="modalDevedorTitle">
+    <div class="modal">
+      <header class="modal-header">
+        <h3 id="modalDevedorTitle">Novo Devedor</h3>
+        <button type="button" class="modal-close" data-modal-close aria-label="Fechar">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <div class="modal-grid">
+          <div class="field"><label class="field-label">Nome completo</label><input class="field-input" placeholder="Ex: João Silva"/></div>
+          <div class="field"><label class="field-label">Tipo</label>
+            <select class="field-select"><option>Pessoa Física</option><option>Pessoa Jurídica</option></select>
+          </div>
+          <div class="field"><label class="field-label">CPF/CNPJ</label><input class="field-input" placeholder="000.000.000-00"/></div>
+          <div class="field"><label class="field-label">Data nascimento</label><input class="field-input" type="date"/></div>
+          <div class="field"><label class="field-label">E-mail</label><input class="field-input" type="email" placeholder="email@exemplo.com"/></div>
+          <div class="field"><label class="field-label">Telefone</label><input class="field-input" type="tel" placeholder="(11) 99999-9999"/></div>
+          <div class="field" style="grid-column:1/-1"><label class="field-label">Endereço</label><input class="field-input" placeholder="Rua, número, bairro"/></div>
+          <div class="field"><label class="field-label">Cidade</label><input class="field-input"/></div>
+          <div class="field"><label class="field-label">UF</label><input class="field-input"/></div>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-modal-close>Cancelar</button>
+        <button type="button" class="btn btn-gradient">Salvar Devedor</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-overlay" data-modal="modalDivida" role="dialog" aria-modal="true" aria-labelledby="modalDividaTitle">
+    <div class="modal">
+      <header class="modal-header">
+        <h3 id="modalDividaTitle">Nova Dívida</h3>
+        <button type="button" class="modal-close" data-modal-close aria-label="Fechar">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <div class="modal-grid">
+          <div class="field" style="grid-column:1/-1"><label class="field-label">Devedor</label>
+            <select class="field-select"><option>Selecione...</option><option>João Silva — 123.456.789-00</option><option>Tech Distribuidora LTDA — 12.345.678/0001-90</option></select>
+          </div>
+          <div class="field"><label class="field-label">Empresa credora</label>
+            <select class="field-select"><option>Vertex Bank</option><option>NEXUS Logística</option><option>Tech Distribuidora</option></select>
+          </div>
+          <div class="field"><label class="field-label">Carteira</label>
+            <select class="field-select"><option>Cartões 2024</option><option>Boletos B2B</option></select>
+          </div>
+          <div class="field"><label class="field-label">Valor original</label><input class="field-input" placeholder="R$ 0,00"/></div>
+          <div class="field"><label class="field-label">Vencimento original</label><input class="field-input" type="date"/></div>
+          <div class="field"><label class="field-label">Prioridade</label>
+            <select class="field-select"><option>Baixa</option><option>Média</option><option selected>Alta</option><option>Urgente</option></select>
+          </div>
+          <div class="field"><label class="field-label">Origem</label>
+            <select class="field-select"><option>Próprio</option><option>Cessão</option><option>Repasse</option></select>
+          </div>
+          <div class="field" style="grid-column:1/-1"><label class="field-label">Descrição</label><textarea class="field-textarea" placeholder="Detalhes da dívida..."></textarea></div>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-modal-close>Cancelar</button>
+        <button type="button" class="btn btn-gradient">Registrar Dívida</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-overlay" data-modal="modalAcordo" role="dialog" aria-modal="true" aria-labelledby="modalAcordoTitle">
+    <div class="modal">
+      <header class="modal-header">
+        <h3 id="modalAcordoTitle">Novo Acordo</h3>
+        <button type="button" class="modal-close" data-modal-close aria-label="Fechar"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="modal-grid">
+          <div class="field" style="grid-column:1/-1"><label class="field-label">Dívida</label><select class="field-select"><option>#PROT-4287 — João Silva — R$ 12.480,00</option></select></div>
+          <div class="field"><label class="field-label">Tipo</label><select class="field-select"><option>À vista</option><option>Parcelado</option><option>Dação de bens</option></select></div>
+          <div class="field"><label class="field-label">Valor total</label><input class="field-input" placeholder="R$ 0,00"/></div>
+          <div class="field"><label class="field-label">Desconto (%)</label><input class="field-input" placeholder="0"/></div>
+          <div class="field"><label class="field-label">Quantidade de parcelas</label><input class="field-input" type="number" min="1" value="1"/></div>
+          <div class="field"><label class="field-label">Data do acordo</label><input class="field-input" type="date"/></div>
+          <div class="field"><label class="field-label">Forma de recebimento</label><select class="field-select"><option>PIX</option><option>Boleto</option><option>TED</option><option>Cartão</option></select></div>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-modal-close>Cancelar</button>
+        <button type="button" class="btn btn-gradient">Firmar Acordo</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-overlay" data-modal="modalEmpresa" role="dialog" aria-modal="true" aria-labelledby="modalEmpresaTitle">
+    <div class="modal">
+      <header class="modal-header">
+        <h3 id="modalEmpresaTitle">Nova Empresa Credora</h3>
+        <button type="button" class="modal-close" data-modal-close aria-label="Fechar"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="modal-grid">
+          <div class="field"><label class="field-label">Razão social</label><input class="field-input"/></div>
+          <div class="field"><label class="field-label">Nome fantasia</label><input class="field-input"/></div>
+          <div class="field"><label class="field-label">CNPJ</label><input class="field-input" placeholder="00.000.000/0000-00"/></div>
+          <div class="field"><label class="field-label">E-mail</label><input class="field-input" type="email"/></div>
+          <div class="field"><label class="field-label">Telefone</label><input class="field-input" type="tel"/></div>
+          <div class="field"><label class="field-label">Cidade</label><input class="field-input"/></div>
+          <div class="field"><label class="field-label">UF</label><input class="field-input"/></div>
+          <div class="field" style="grid-column:1/-1"><label class="field-label">Endereço</label><input class="field-input"/></div>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-modal-close>Cancelar</button>
+        <button type="button" class="btn btn-gradient">Cadastrar Empresa</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-overlay" data-modal="modalFuncionario" role="dialog" aria-modal="true" aria-labelledby="modalFuncionarioTitle">
+    <div class="modal">
+      <header class="modal-header">
+        <h3 id="modalFuncionarioTitle">Novo Funcionário</h3>
+        <button type="button" class="modal-close" data-modal-close aria-label="Fechar"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="modal-grid">
+          <div class="field"><label class="field-label">Nome completo</label><input class="field-input"/></div>
+          <div class="field"><label class="field-label">CPF</label><input class="field-input"/></div>
+          <div class="field"><label class="field-label">E-mail</label><input class="field-input" type="email"/></div>
+          <div class="field"><label class="field-label">Telefone</label><input class="field-input" type="tel"/></div>
+          <div class="field"><label class="field-label">Cargo</label><select class="field-select"><option>Cobrador</option><option>Cobrador Sênior</option><option>Negociador</option><option>Supervisor</option><option>Gestor</option></select></div>
+          <div class="field"><label class="field-label">Data de admissão</label><input class="field-input" type="date"/></div>
+          <div class="field"><label class="field-label">Cidade</label><input class="field-input"/></div>
+          <div class="field"><label class="field-label">UF</label><input class="field-input"/></div>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-modal-close>Cancelar</button>
+        <button type="button" class="btn btn-gradient">Cadastrar Funcionário</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Drawer de detalhe da dívida -->
+  <aside class="drawer" id="debtDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer__overlay" data-drawer-close></div>
+    <div class="drawer__panel">
+      <header class="drawer__head">
+        <div>
+          <span class="drawer__protocol" id="drawerProtocol">#PROT-9821</span>
+          <h2 class="drawer__title" id="drawerTitle">Tech Distribuidora LTDA</h2>
+          <p class="drawer__sub" id="drawerSub">Vertex Bank · Carteira Cartões 2024</p>
+        </div>
+        <button type="button" class="modal-close" data-drawer-close aria-label="Fechar">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <!-- Quick actions -->
+      <div class="drawer__quick">
+        <button type="button" class="drawer-quick__btn"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.91.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg> Ligar</button>
+        <button type="button" class="drawer-quick__btn"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</button>
+        <button type="button" class="drawer-quick__btn"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> E-mail</button>
+        <button type="button" class="drawer-quick__btn drawer-quick__btn--primary" data-modal-open="modalAcordo"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 17H7a5 5 0 0 1 0-10h4M13 7h4a5 5 0 0 1 0 10h-4M8 12h8"/></svg> Criar acordo</button>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="drawer__tabs" role="tablist">
+        <button type="button" class="drawer__tab is-active" data-drawer-tab="resumo" role="tab">Resumo</button>
+        <button type="button" class="drawer__tab" data-drawer-tab="historico" role="tab">Histórico</button>
+        <button type="button" class="drawer__tab" data-drawer-tab="promessas" role="tab">Promessas</button>
+        <button type="button" class="drawer__tab" data-drawer-tab="anotacoes" role="tab">Anotações</button>
+      </nav>
+
+      <div class="drawer__body">
+        <!-- Resumo -->
+        <section class="drawer-panel is-active" data-drawer-panel="resumo">
+          <div class="drawer-stats">
+            <div><small>Valor original</small><strong id="drawerValorOrig">R$ 12.480,00</strong></div>
+            <div><small>Juros + multa</small><strong id="drawerJuros">R$ 248,00</strong></div>
+            <div><small>Valor atualizado</small><strong id="drawerValorAtual" class="text-primary">R$ 12.728,00</strong></div>
+          </div>
+
+          <h4 class="drawer-section__title">Devedor</h4>
+          <div class="drawer-info">
+            <div class="drawer-info__row"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg><span id="drawerDevedorNome">Tech Distribuidora LTDA</span></div>
+            <div class="drawer-info__row"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span id="drawerDoc">12.345.678/0001-90 · CNPJ</span></div>
+            <div class="drawer-info__row"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span id="drawerEmail">financeiro@techdist.example</span></div>
+            <div class="drawer-info__row"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.91.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg><span id="drawerTel">(11) 3456-7890</span></div>
+            <div class="drawer-info__row"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg><span id="drawerEnd">São Paulo / SP</span></div>
+          </div>
+
+          <h4 class="drawer-section__title">Score de Recuperabilidade</h4>
+          <div class="drawer-score">
+            <div class="drawer-score__bar"><div id="drawerScoreFill" class="drawer-score__fill" style="width:55%"></div></div>
+            <div class="drawer-score__legend"><span>Score atual</span><strong id="drawerScoreVal">55%</strong></div>
+            <p class="drawer-score__hint">Probabilidade de recuperação calculada com base em idade, valor, histórico de contato e perfil do devedor.</p>
+          </div>
+
+          <h4 class="drawer-section__title">Tags</h4>
+          <div class="drawer-tags">
+            <span class="badge badge-warning">Alta prioridade</span>
+            <span class="badge badge-info">Cliente recorrente</span>
+            <span class="badge badge-primary">Negociação ativa</span>
+          </div>
+
+          <h4 class="drawer-section__title">Responsável</h4>
+          <div class="drawer-info">
+            <div class="drawer-info__row"><span class="avatar avatar-sm" id="drawerRespAvatar">JS</span><div><strong id="drawerRespNome">Juliana Souza</strong><small id="drawerRespCargo">Diretora de Operações</small></div></div>
+          </div>
+        </section>
+
+        <!-- Histórico -->
+        <section class="drawer-panel" data-drawer-panel="historico">
+          <h4 class="drawer-section__title">Linha do tempo</h4>
+          <ul class="drawer-timeline" id="drawerTimeline" role="list"></ul>
+        </section>
+
+        <!-- Promessas -->
+        <section class="drawer-panel" data-drawer-panel="promessas">
+          <h4 class="drawer-section__title">Promessas registradas</h4>
+          <ul class="drawer-promessas" id="drawerPromessas" role="list">
+            <li class="drawer-promessa drawer-promessa--pendente">
+              <div class="drawer-promessa__head"><strong>R$ 12.480,00</strong><span class="badge badge-warning">Pendente</span></div>
+              <p>Pagamento prometido para <strong>12/05/2025</strong> via PIX. Cliente solicitou desconto de 10% para à vista.</p>
+              <small>Registrada em 07/05/2025 por Juliana Souza</small>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-secondary btn-sm" style="width:100%; margin-top: var(--space-md)">+ Registrar nova promessa</button>
+        </section>
+
+        <!-- Anotações -->
+        <section class="drawer-panel" data-drawer-panel="anotacoes">
+          <h4 class="drawer-section__title">Anotações internas</h4>
+          <div class="drawer-notas">
+            <article class="drawer-nota">
+              <header><span class="avatar avatar-sm">JS</span><div><strong>Juliana Souza</strong><small>há 2h · Negociação</small></div></header>
+              <p>Cliente está passando por período de baixa no caixa. Combinado de pagar em 12 parcelas iguais de R$ 1.040 com desconto de 10% no juros. Aguardando aprovação interna até 15/05.</p>
+            </article>
+            <article class="drawer-nota">
+              <header><span class="avatar avatar-sm" style="background:linear-gradient(135deg,#21A8E4,#6117C4)">RC</span><div><strong>Rafael Costa</strong><small>ontem · Contato</small></div></header>
+              <p>Falei com a Carla do financeiro. Ela é a tomadora de decisão. Confirmou que vão regularizar — só estão aguardando a aprovação da diretoria.</p>
+            </article>
+          </div>
+          <textarea class="field-textarea" placeholder="Adicionar nova anotação..." style="margin-top:var(--space-md)"></textarea>
+          <button type="button" class="btn btn-gradient btn-sm" style="margin-top:var(--space-xs); align-self:flex-start">Salvar anotação</button>
+        </section>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/dashboard-init.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/mock-data.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</body>
+</html>

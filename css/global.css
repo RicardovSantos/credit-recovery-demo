@@ -1,0 +1,143 @@
+/* =====================================================
+   GLOBAL — Tipografia base, container, utilitários
+   ===================================================== */
+
+body {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--color-text-1);
+  background: var(--color-bg);
+}
+
+/* ===== Container ===== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+}
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+}
+
+/* ===== Tipografia ===== */
+h1 { font-size: clamp(2rem, 4vw + 1rem, var(--fs-4xl)); font-weight: var(--fw-black); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 2.5vw + 1rem, var(--fs-3xl)); font-weight: var(--fw-bold); letter-spacing: -0.015em; }
+h3 { font-size: clamp(1.25rem, 1.5vw + 1rem, var(--fs-2xl)); font-weight: var(--fw-bold); }
+h4 { font-size: var(--fs-lg); font-weight: var(--fw-semibold); }
+h5 { font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+h6 { font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+
+p {
+  color: var(--color-text-2);
+  line-height: var(--lh-relaxed);
+}
+
+a {
+  color: var(--color-primary);
+  transition: color var(--t-fast);
+}
+a:hover { color: var(--color-primary-hover); }
+
+strong { font-weight: var(--fw-semibold); color: var(--color-text-1); }
+
+/* ===== Section padding ===== */
+.section {
+  padding-block: var(--space-3xl);
+}
+.section-sm {
+  padding-block: var(--space-2xl);
+}
+
+/* ===== Utilitários ===== */
+.text-center { text-align: center; }
+.text-balance { text-wrap: balance; }
+.text-pretty  { text-wrap: pretty; }
+
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-muted { color: var(--color-text-2); }
+.text-faint { color: var(--color-text-3); }
+.text-gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-soft { background: var(--color-bg-soft); }
+.bg-alt  { background: var(--color-bg-alt); }
+.bg-brand { background: var(--gradient-brand); color: #fff; }
+
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-xs { gap: var(--space-xs); }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+
+.hidden { display: none !important; }
+
+/* ===== Animações genéricas ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.06); opacity: 0.85; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== Reveal classes (controlled by IntersectionObserver) ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Selection ===== */
+::selection {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-alt);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}

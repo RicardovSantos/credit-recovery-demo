@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Demo Cobranças — Recuperação de crédito profissional com taxa de êxito. Aumente sua liquidez com nossa expertise em cobrança amigável e judicial. Pague apenas pelo que recuperarmos." />
+  <meta name="keywords" content="recuperação de crédito, cobrança, success fee, taxa de êxito, inadimplência, cobrança amigável, cobrança judicial, gestão de carteira" />
+  <meta name="author" content="Demo Cobranças" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#6117C4" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Demo Cobranças — Recuperação de Crédito Inteligente" />
+  <meta property="og:description" content="Transforme inadimplência em receita. Pague apenas pelo que recuperarmos." />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Demo Cobranças" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Demo Cobranças — Recuperação de Crédito" />
+  <meta name="twitter:description" content="Recuperação de crédito com taxa de êxito. Pague apenas pelo que recuperarmos." />
+
+  <title>Demo Cobranças — Recuperação de Crédito Inteligente</title>
+
+  <!-- Favicon (SVG inline) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%236117C4'/%3E%3Cstop offset='1' stop-color='%2321A8E4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='58%25' font-family='Arial' font-size='34' font-weight='800' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- ====================== HEADER ====================== -->
+  <header role="banner" class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+
+      <a href="#hero" class="brand" aria-label="Demo Cobranças — Voltar ao topo">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="url(#brandGrad)"/>
+            <path d="M10 20c1.5 1.5 3.5 2.5 6 2.5 3.5 0 6-1.8 6-4.5s-2.5-3.7-6-4.5c-3.5-.8-5-1.5-5-3 0-1.7 1.8-3 4.5-3 2 0 3.7.7 5 2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0" stop-color="#6117C4"/>
+                <stop offset="1" stop-color="#21A8E4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand__name">Demo<span>Cobranças</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegação principal" id="siteNav">
+        <ul class="site-nav__list">
+          <li><a href="#hero" class="site-nav__link">Início</a></li>
+          <li><a href="#sobre" class="site-nav__link">Sobre</a></li>
+          <li><a href="#servicos" class="site-nav__link">Serviços</a></li>
+          <li><a href="#equipe" class="site-nav__link">Equipe</a></li>
+          <li><a href="#depoimentos" class="site-nav__link">Depoimentos</a></li>
+          <li><a href="#contato" class="site-nav__link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button type="button" class="btn btn-ghost btn-icon theme-toggle" id="themeToggle" aria-label="Ativar tema escuro" aria-pressed="false">
+          <svg class="icon theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <a href="login.html" class="btn btn-ghost btn-sm hide-mobile">Área do Cliente</a>
+        <a href="login.html" class="btn btn-gradient btn-sm">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 11h-6m3-3v6"/>
+          </svg>
+          Funcionário
+        </a>
+        <button type="button" class="nav-toggle hide-tablet-up" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="siteNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ====================== MAIN ====================== -->
+  <main id="main-content" role="main">
+
+    <!-- ============== HERO ============== -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__blob hero__blob--1"></div>
+        <div class="hero__blob hero__blob--2"></div>
+        <div class="hero__grid"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="hero__badge">
+            <span class="hero__badge-dot"></span>
+            Mais de 240 empresas recuperaram +R$ 180M com a Demo
+          </span>
+
+          <h1 id="hero-title" class="hero__title">
+            Transforme <span class="text-gradient">inadimplência</span> em <span class="text-gradient">receita recuperada</span>
+          </h1>
+
+          <p class="hero__lead">
+            A Demo Cobranças combina tecnologia, dados e uma equipe especialista para devolver liquidez à sua empresa. Trabalhamos no modelo de <strong>Taxa de Êxito</strong> — você só paga pelo que recuperarmos.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#contato" class="btn btn-gradient btn-lg">
+              Quero recuperar minha carteira
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#servicos" class="btn btn-secondary btn-lg">Conhecer serviços</a>
+          </div>
+
+          <ul class="hero__stats" role="list">
+            <li>
+              <strong>R$ 180M+</strong>
+              <span>Recuperados</span>
+            </li>
+            <li>
+              <strong>240+</strong>
+              <span>Empresas atendidas</span>
+            </li>
+            <li>
+              <strong>67%</strong>
+              <span>Taxa média de recuperação</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="hero__visual" aria-hidden="true">
+          <div class="hero-card hero-card--main">
+            <div class="hero-card__head">
+              <span class="badge badge-success">Pago</span>
+              <span class="hero-card__date">Hoje, 14:32</span>
+            </div>
+            <div class="hero-card__amount">R$ 12.480,00</div>
+            <div class="hero-card__company">Tech Distribuidora LTDA · Acordo #4287</div>
+            <div class="hero-card__progress">
+              <div class="hero-card__progress-bar"></div>
+            </div>
+            <div class="hero-card__foot">
+              <span>Taxa de êxito 12%</span>
+              <strong>Repasse R$ 10.982,40</strong>
+            </div>
+          </div>
+
+          <div class="hero-card hero-card--mini hero-card--mini-1">
+            <span class="hero-card__icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+            </span>
+            <div>
+              <strong>+R$ 248K</strong>
+              <small>Recuperado este mês</small>
+            </div>
+          </div>
+
+          <div class="hero-card hero-card--mini hero-card--mini-2">
+            <span class="hero-card__icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </span>
+            <div>
+              <strong>+18%</strong>
+              <small>Taxa de êxito vs. mercado</small>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ============== LOGOS / PROVA SOCIAL ============== -->
+    <section class="logos-strip" aria-label="Empresas que confiam na Demo">
+      <div class="container">
+        <p class="logos-strip__title">Mais de 240 empresas confiam na nossa expertise</p>
+        <ul class="logos-strip__list" role="list">
+          <li>NEXUS</li>
+          <li>VertexBank</li>
+          <li>Atrium Pay</li>
+          <li>BlueDist</li>
+          <li>Logística+</li>
+          <li>Maron Co.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============== SOBRE ============== -->
+    <section id="sobre" class="section sobre" aria-labelledby="sobre-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">Quem somos</span>
+          <h2 id="sobre-title">Especialistas em devolver <span class="text-gradient">capital de giro</span> para sua operação</h2>
+          <p>Há mais de 12 anos atuando no mercado de recuperação de crédito, transformamos carteiras estagnadas em fluxo de caixa com inteligência, ética e tecnologia.</p>
+        </header>
+
+        <div class="sobre__grid">
+          <article class="sobre-card reveal">
+            <span class="sobre-card__icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+            </span>
+            <h3>Missão</h3>
+            <p>Devolver liquidez às empresas com soluções de cobrança eficientes, humanas e tecnológicas, transformando inadimplência em oportunidade.</p>
+          </article>
+
+          <article class="sobre-card sobre-card--featured reveal">
+            <span class="sobre-card__icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12c2-4 6-7 10-7s8 3 10 7c-2 4-6 7-10 7s-8-3-10-7Z"/></svg>
+            </span>
+            <h3>Visão</h3>
+            <p>Ser referência nacional em recuperação de crédito até 2030, reconhecida pela maior taxa de êxito e pelo melhor relacionamento com credores e devedores.</p>
+          </article>
+
+          <article class="sobre-card reveal">
+            <span class="sobre-card__icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+            </span>
+            <h3>Valores</h3>
+            <p>Ética, transparência, respeito ao devedor, foco em resultado, inovação contínua e compromisso absoluto com os credores que confiam em nosso trabalho.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== SERVIÇOS ============== -->
+    <section id="servicos" class="section servicos bg-soft" aria-labelledby="servicos-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">O que fazemos</span>
+          <h2 id="servicos-title">Soluções completas para sua <span class="text-gradient">carteira de inadimplentes</span></h2>
+          <p>Do onboarding dos dados ao repasse final, conduzimos todas as etapas com precisão, segurança e total previsibilidade.</p>
+        </header>
+
+        <div class="servicos__grid">
+
+          <article class="servico-card reveal">
+            <span class="servico-card__icon">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            </span>
+            <h3>Onboarding de Carteira</h3>
+            <p>Recebemos sua base de devedores com segurança, validamos os dados, classificamos por idade da dívida e probabilidade de pagamento.</p>
+          </article>
+
+          <article class="servico-card reveal">
+            <span class="servico-card__icon">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <h3>Cobrança Amigável</h3>
+            <p>Abordagem multicanal — WhatsApp, telefone, e-mail e SMS — com tom respeitoso e foco em construir acordos duradouros.</p>
+          </article>
+
+          <article class="servico-card reveal">
+            <span class="servico-card__icon">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="m12 1 3 6 6 1-4.5 4.5L18 19l-6-3-6 3 1.5-6.5L3 8l6-1z"/></svg>
+            </span>
+            <h3>Cobrança Judicial</h3>
+            <p>Quando necessário, atuamos com escritório jurídico especializado — protesto, ações, penhora e bloqueios — sempre com transparência.</p>
+          </article>
+
+          <article class="servico-card reveal">
+            <span class="servico-card__icon">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>
+            </span>
+            <h3>Análise &amp; Score</h3>
+            <p>Algoritmos de scoring de recuperabilidade que priorizam dívidas com maior probabilidade de retorno em menor tempo.</p>
+          </article>
+
+          <article class="servico-card reveal">
+            <span class="servico-card__icon">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h2M11 15h2"/></svg>
+            </span>
+            <h3>Liquidação &amp; Repasse</h3>
+            <p>Conta de transição, conciliação automática, descontamos a taxa de êxito e repassamos o líquido com nota fiscal e comprovantes.</p>
+          </article>
+
+          <article class="servico-card reveal">
+            <span class="servico-card__icon">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7z"/><path d="M12 22V12M2 7l10 5 10-5"/></svg>
+            </span>
+            <h3>Dashboards &amp; Relatórios</h3>
+            <p>Acompanhamento em tempo real da performance da sua carteira, com exportações, gráficos e alertas estratégicos.</p>
+          </article>
+
+        </div>
+
+        <div class="servicos__cta reveal">
+          <p>Quer entender qual modelo se encaixa melhor na sua operação?</p>
+          <a href="#contato" class="btn btn-primary">Falar com um especialista</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== EQUIPE ============== -->
+    <section id="equipe" class="section equipe" aria-labelledby="equipe-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">Nossa equipe</span>
+          <h2 id="equipe-title">Pessoas que <span class="text-gradient">fazem acontecer</span></h2>
+          <p>Liderança experiente, time apaixonado por resultados e comprometido com cada cliente.</p>
+        </header>
+
+        <div class="equipe__grid">
+
+          <article class="equipe-card reveal">
+            <div class="equipe-card__avatar" data-name="Carla Mendes">
+              <span class="avatar avatar-xl">CM</span>
+              <span class="equipe-card__shape" aria-hidden="true"></span>
+            </div>
+            <h3>Carla Mendes</h3>
+            <p class="equipe-card__role">CEO &amp; Fundadora</p>
+            <p class="equipe-card__bio">15 anos em recuperação de crédito. Ex-diretora de risco do VertexBank. Lidera a estratégia comercial e a cultura da Demo.</p>
+            <ul class="equipe-card__social" role="list">
+              <li><a href="#" aria-label="LinkedIn de Carla Mendes"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+              <li><a href="#" aria-label="E-mail de Carla Mendes"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></li>
+            </ul>
+          </article>
+
+          <article class="equipe-card reveal">
+            <div class="equipe-card__avatar" data-name="Rafael Costa">
+              <span class="avatar avatar-xl" style="background: linear-gradient(135deg,#21A8E4,#6117C4);">RC</span>
+              <span class="equipe-card__shape" aria-hidden="true"></span>
+            </div>
+            <h3>Rafael Costa</h3>
+            <p class="equipe-card__role">CTO &amp; Head de Produto</p>
+            <p class="equipe-card__bio">Engenheiro com passagens por fintechs unicórnio. Constrói a tecnologia que automatiza 80% do nosso fluxo de cobrança.</p>
+            <ul class="equipe-card__social" role="list">
+              <li><a href="#" aria-label="LinkedIn de Rafael Costa"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+              <li><a href="#" aria-label="GitHub de Rafael Costa"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a></li>
+            </ul>
+          </article>
+
+          <article class="equipe-card reveal">
+            <div class="equipe-card__avatar" data-name="Juliana Souza">
+              <span class="avatar avatar-xl" style="background: linear-gradient(135deg,#f59e0b,#dc2626);">JS</span>
+              <span class="equipe-card__shape" aria-hidden="true"></span>
+            </div>
+            <h3>Juliana Souza</h3>
+            <p class="equipe-card__role">Diretora de Operações</p>
+            <p class="equipe-card__bio">Comanda os times de cobrança e jurídico. Especialista em negociação e treinamento de operadores de alta performance.</p>
+            <ul class="equipe-card__social" role="list">
+              <li><a href="#" aria-label="LinkedIn de Juliana Souza"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+              <li><a href="#" aria-label="E-mail de Juliana Souza"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== DEPOIMENTOS ============== -->
+    <section id="depoimentos" class="section depoimentos bg-soft" aria-labelledby="depoimentos-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">Depoimentos</span>
+          <h2 id="depoimentos-title">O que nossos <span class="text-gradient">clientes dizem</span></h2>
+          <p>Resultados reais que transformaram a operação de empresas em todo o Brasil.</p>
+        </header>
+
+        <div class="carousel reveal" data-carousel role="region" aria-roledescription="carrossel" aria-label="Depoimentos de clientes">
+          <div class="carousel__viewport">
+            <ul class="carousel__track" data-carousel-track role="list">
+              <li class="carousel__slide">
+                <article class="depoimento-card">
+                  <div class="depoimento-card__stars" aria-label="5 de 5 estrelas">★★★★★</div>
+                  <blockquote>
+                    <p>"Em 6 meses recuperamos R$ 2,4 milhões de uma carteira que já estava parada há mais de 2 anos. A Demo entregou muito além do que prometeu."</p>
+                  </blockquote>
+                  <footer class="depoimento-card__author">
+                    <span class="avatar">MA</span>
+                    <div>
+                      <strong>Marcos Almeida</strong>
+                      <small>CFO · Tech Distribuidora</small>
+                    </div>
+                  </footer>
+                </article>
+              </li>
+
+              <li class="carousel__slide">
+                <article class="depoimento-card">
+                  <div class="depoimento-card__stars" aria-label="5 de 5 estrelas">★★★★★</div>
+                  <blockquote>
+                    <p>"O que mais me impressionou foi a transparência. Toda semana recebemos um relatório completo. E a taxa de êxito foi muito acima da concorrência."</p>
+                  </blockquote>
+                  <footer class="depoimento-card__author">
+                    <span class="avatar" style="background:linear-gradient(135deg,#21A8E4,#6117C4);">PR</span>
+                    <div>
+                      <strong>Patrícia Ribeiro</strong>
+                      <small>Diretora Financeira · NEXUS Logística</small>
+                    </div>
+                  </footer>
+                </article>
+              </li>
+
+              <li class="carousel__slide">
+                <article class="depoimento-card">
+                  <div class="depoimento-card__stars" aria-label="5 de 5 estrelas">★★★★★</div>
+                  <blockquote>
+                    <p>"Modelo de taxa de êxito é genial — só pagamos pelo que de fato voltou para o caixa. Recomendo para qualquer empresa que tenha carteira inadimplente."</p>
+                  </blockquote>
+                  <footer class="depoimento-card__author">
+                    <span class="avatar" style="background:linear-gradient(135deg,#16a34a,#21A8E4);">LF</span>
+                    <div>
+                      <strong>Lucas Ferreira</strong>
+                      <small>CEO · BlueDist Comércio</small>
+                    </div>
+                  </footer>
+                </article>
+              </li>
+
+              <li class="carousel__slide">
+                <article class="depoimento-card">
+                  <div class="depoimento-card__stars" aria-label="5 de 5 estrelas">★★★★★</div>
+                  <blockquote>
+                    <p>"A equipe é extremamente profissional e respeitosa com nossos clientes. Não tivemos uma única reclamação de abordagem agressiva — algo raro nesse mercado."</p>
+                  </blockquote>
+                  <footer class="depoimento-card__author">
+                    <span class="avatar" style="background:linear-gradient(135deg,#dc2626,#f59e0b);">CA</span>
+                    <div>
+                      <strong>Camila Andrade</strong>
+                      <small>Gerente de Crédito · VertexBank</small>
+                    </div>
+                  </footer>
+                </article>
+              </li>
+
+              <li class="carousel__slide">
+                <article class="depoimento-card">
+                  <div class="depoimento-card__stars" aria-label="5 de 5 estrelas">★★★★★</div>
+                  <blockquote>
+                    <p>"A integração foi muito rápida. Em 3 dias já estávamos vendo os primeiros pagamentos entrando. O dashboard é simples e mostra tudo que importa."</p>
+                  </blockquote>
+                  <footer class="depoimento-card__author">
+                    <span class="avatar" style="background:linear-gradient(135deg,#6117C4,#16a34a);">FT</span>
+                    <div>
+                      <strong>Fernando Teixeira</strong>
+                      <small>Controller · Atrium Pay</small>
+                    </div>
+                  </footer>
+                </article>
+              </li>
+
+              <li class="carousel__slide">
+                <article class="depoimento-card">
+                  <div class="depoimento-card__stars" aria-label="5 de 5 estrelas">★★★★★</div>
+                  <blockquote>
+                    <p>"Em 4 anos como cliente, posso afirmar: são parceiros, não fornecedores. Sempre disponíveis para reuniões estratégicas e ajuste de abordagem."</p>
+                  </blockquote>
+                  <footer class="depoimento-card__author">
+                    <span class="avatar" style="background:linear-gradient(135deg,#21A8E4,#16a34a);">RM</span>
+                    <div>
+                      <strong>Renata Moura</strong>
+                      <small>Diretora · Maron &amp; Co.</small>
+                    </div>
+                  </footer>
+                </article>
+              </li>
+            </ul>
+          </div>
+
+          <div class="carousel__controls">
+            <button type="button" class="carousel__btn" data-carousel-prev aria-label="Depoimento anterior">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <ul class="carousel__dots" data-carousel-dots role="tablist" aria-label="Selecionar depoimento"></ul>
+            <button type="button" class="carousel__btn" data-carousel-next aria-label="Próximo depoimento">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== CONTATO ============== -->
+    <section id="contato" class="section contato" aria-labelledby="contato-title">
+      <div class="container">
+        <div class="contato__grid">
+
+          <div class="contato__copy reveal">
+            <span class="eyebrow">Fale com a gente</span>
+            <h2 id="contato-title">Pronto para <span class="text-gradient">recuperar sua carteira?</span></h2>
+            <p>Preencha o formulário ao lado e converse com um especialista pelo WhatsApp em poucos minutos. Resposta em até 1 hora útil.</p>
+
+            <ul class="contato__list" role="list">
+              <li>
+                <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.91.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+                <span>(11) 9999-9999</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                <span>contato@demo-cobrancas.example</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Av. Paulista, 1000 — São Paulo/SP</span>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contato__form reveal" id="contatoForm" novalidate aria-label="Formulário de contato">
+            <div class="field">
+              <label class="field-label" for="contatoNome">Nome completo</label>
+              <input class="field-input" id="contatoNome" name="nome" type="text" required minlength="3" placeholder="Como podemos chamar você?" />
+              <span class="field-error" id="contatoNomeErr" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="contatoMsg">Sua mensagem</label>
+              <textarea class="field-textarea" id="contatoMsg" name="mensagem" required minlength="10" placeholder="Conte um pouco sobre sua empresa, o tamanho da carteira e o desafio atual..."></textarea>
+              <span class="field-error" id="contatoMsgErr" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-gradient btn-lg">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Enviar via WhatsApp
+            </button>
+
+            <p class="contato__form-note">Ao enviar, você será redirecionado para o WhatsApp com a mensagem pronta.</p>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================== FOOTER ====================== -->
+  <footer role="contentinfo" class="site-footer">
+    <div class="container">
+
+      <div class="site-footer__grid">
+
+        <div class="site-footer__brand">
+          <a href="#hero" class="brand brand--light" aria-label="Demo Cobranças">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="8" fill="url(#brandGrad2)"/>
+                <path d="M10 20c1.5 1.5 3.5 2.5 6 2.5 3.5 0 6-1.8 6-4.5s-2.5-3.7-6-4.5c-3.5-.8-5-1.5-5-3 0-1.7 1.8-3 4.5-3 2 0 3.7.7 5 2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="brandGrad2" x1="0" y1="0" x2="32" y2="32">
+                    <stop offset="0" stop-color="#6117C4"/>
+                    <stop offset="1" stop-color="#21A8E4"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="brand__name">Demo<span>Cobranças</span></span>
+          </a>
+          <p class="site-footer__tag">Recuperação de crédito inteligente. Pague apenas pelo que recuperarmos.</p>
+          <ul class="site-footer__social" role="list">
+            <li><a href="#" aria-label="LinkedIn"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+            <li><a href="#" aria-label="Instagram"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a></li>
+            <li><a href="#" aria-label="Facebook"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li>
+            <li><a href="#" aria-label="YouTube"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75,15.02 15.5,11.75 9.75,8.48"/></svg></a></li>
+          </ul>
+        </div>
+
+        <nav aria-label="Navegação do rodapé" class="site-footer__nav">
+          <h4>Navegação</h4>
+          <ul role="list">
+            <li><a href="#hero">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-footer__nav">
+          <h4>Acessos</h4>
+          <ul role="list">
+            <li><a href="login.html">Área do Cliente</a></li>
+            <li><a href="login.html">Área do Funcionário</a></li>
+            <li><a href="#">Central de Ajuda</a></li>
+            <li><a href="#">Política de Privacidade</a></li>
+            <li><a href="#">Termos de Uso</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__contact">
+          <h4>Contato</h4>
+          <ul role="list">
+            <li>
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.91.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+              <span>(11) 9999-9999</span>
+            </li>
+            <li>
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              <span>contato@demo-cobrancas.example</span>
+            </li>
+            <li>
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Av. Paulista, 1000 — São Paulo/SP</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>&copy; <span id="currentYear">2026</span> Demo Cobranças · CNPJ 00.000.000/0001-00 · Todos os direitos reservados.</p>
+        <p class="site-footer__quote">"Recuperar crédito é, antes de tudo, restabelecer relações."</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ====================== ASSISTENTE VIRTUAL (FAB) ====================== -->
+  <aside class="virtual-assistant" aria-label="Assistente virtual Demo">
+    <button type="button" class="va-fab" id="vaFab" aria-label="Abrir assistente virtual" aria-expanded="false" aria-controls="vaPanel">
+      <svg class="va-fab__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <span class="va-fab__pulse" aria-hidden="true"></span>
+    </button>
+
+    <div class="va-panel" id="vaPanel" role="dialog" aria-modal="false" aria-label="Conversa com assistente">
+      <header class="va-panel__head">
+        <span class="avatar" style="background:var(--gradient-brand);">SV</span>
+        <div>
+          <strong>Demo Assistente</strong>
+          <small><span class="va-panel__status"></span> Online agora</small>
+        </div>
+        <button type="button" class="va-panel__close" id="vaClose" aria-label="Fechar assistente">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <div class="va-panel__body" id="vaMessages" role="log" aria-live="polite">
+        <div class="va-msg va-msg--bot">
+          <span class="avatar avatar-sm" style="background:var(--gradient-brand);">S</span>
+          <p>Olá! 👋 Eu sou o assistente virtual da Demo. Como posso te ajudar hoje?</p>
+        </div>
+      </div>
+
+      <div class="va-panel__suggestions" id="vaSuggestions">
+        <button type="button" class="va-chip" data-msg="Quero recuperar minha carteira">Quero recuperar minha carteira</button>
+        <button type="button" class="va-chip" data-msg="Como funciona a Taxa de Êxito?">Como funciona a Taxa de Êxito?</button>
+        <button type="button" class="va-chip" data-msg="Falar com um humano">Falar com um humano</button>
+      </div>
+
+      <form class="va-panel__form" id="vaForm">
+        <input type="text" class="field-input" id="vaInput" placeholder="Digite sua mensagem..." aria-label="Sua mensagem" />
+        <button type="submit" class="btn btn-icon btn-gradient" aria-label="Enviar mensagem">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ====================== SCRIPTS ====================== -->
+  <script src="js/theme.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

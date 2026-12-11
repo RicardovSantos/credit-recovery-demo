@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Sintaxe JS e CSP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Sintaxe dos scripts
+        run: for f in js/*.js; do node --check "$f"; done
+      - name: Toda página tem CSP e nenhum script inline
+        run: |
+          for f in *.html; do
+            grep -q 'Content-Security-Policy' "$f" || { echo "sem CSP: $f"; exit 1; }
+            if grep -nE '<script>|<script [^>]*>' "$f" | grep -vE 'src=' ; then echo "script inline em $f"; exit 1; fi
+          done
+      - name: Sem identificadores pessoais (marca e dados são fictícios)
+        run: |
+          if git grep -nIiE 'gmail|outlook|hotmail' -- . ':!.github' ':!js/mock-data.js'; then exit 1; fi
+
+  gitleaks:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

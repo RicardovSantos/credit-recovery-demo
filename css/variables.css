@@ -1,0 +1,158 @@
+/* =====================================================
+   DESIGN TOKENS — Demo Cobranças
+   Centraliza cores, tipografia, espaços, sombras
+   ===================================================== */
+
+:root {
+  /* ===== CORES ===== */
+  --color-primary:        #6117C4;
+  --color-primary-hover:  #4f12a3;
+  --color-primary-soft:   rgba(97, 23, 196, 0.12);
+  --color-secondary:      #21A8E4;
+  --color-secondary-soft: rgba(33, 168, 228, 0.12);
+
+  --color-text-1:   #1a1d23;
+  --color-text-2:   #5a5f6a;
+  --color-text-3:   #9ca3af;
+
+  --color-detail-1: #3c3f46;
+  --color-detail-2: #f5f3ff;
+  --color-detail-3: rgba(97, 23, 196, 0.08);
+
+  --color-bg:       #ffffff;
+  --color-bg-alt:   #fafafa;
+  --color-bg-soft:  #f6f4fb;
+  --color-bg-dark:  #14141d;
+
+  --color-border:    #e5e7eb;
+  --color-border-strong: #d1d5db;
+
+  --color-success: #16a34a;
+  --color-success-soft: rgba(22, 163, 74, 0.12);
+  --color-warning: #f59e0b;
+  --color-warning-soft: rgba(245, 158, 11, 0.14);
+  --color-danger:  #dc2626;
+  --color-danger-soft: rgba(220, 38, 38, 0.12);
+  --color-info:    #21A8E4;
+  --color-info-soft: rgba(33, 168, 228, 0.14);
+
+  /* ===== KANBAN COLUMNS ===== */
+  --kanban-novo:     #6366f1;
+  --kanban-contato:  #21A8E4;
+  --kanban-negoc:    #f59e0b;
+  --kanban-acordo:   #6117C4;
+  --kanban-pago:     #16a34a;
+  --kanban-juridico: #dc2626;
+
+  /* ===== TIPOGRAFIA ===== */
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:    "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+
+  --fs-2xs: 0.75rem;   /* 12 */
+  --fs-xs:  0.875rem;  /* 14 */
+  --fs-sm:  1rem;      /* 16 */
+  --fs-md:  1.125rem;  /* 18 */
+  --fs-lg:  1.375rem;  /* 22 */
+  --fs-xl:  1.75rem;   /* 28 */
+  --fs-2xl: 2.25rem;   /* 36 */
+  --fs-3xl: 3rem;      /* 48 */
+  --fs-4xl: 3.75rem;   /* 60 */
+
+  --lh-tight:  1.15;
+  --lh-snug:   1.3;
+  --lh-normal: 1.55;
+  --lh-relaxed: 1.7;
+
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+  --fw-black:    800;
+
+  /* ===== ESPAÇAMENTOS ===== */
+  --space-2xs: 4px;
+  --space-xs:  8px;
+  --space-sm:  12px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+  --space-3xl: 80px;
+  --space-4xl: 120px;
+
+  /* ===== RAIOS ===== */
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-pill: 999px;
+
+  /* ===== SOMBRAS ===== */
+  --shadow-sm:   0 1px 2px rgba(15, 18, 23, 0.06);
+  --shadow-md:   0 8px 24px rgba(15, 18, 23, 0.08);
+  --shadow-lg:   0 24px 48px rgba(15, 18, 23, 0.12);
+  --shadow-xl:   0 32px 64px rgba(15, 18, 23, 0.18);
+  --shadow-glow: 0 0 0 6px rgba(97, 23, 196, 0.18);
+  --shadow-purple: 0 18px 40px -10px rgba(97, 23, 196, 0.45);
+
+  /* ===== GRADIENTES ===== */
+  --gradient-brand: linear-gradient(135deg, #6117C4 0%, #21A8E4 100%);
+  --gradient-soft:  linear-gradient(135deg, #f5f3ff 0%, #e0f2fe 100%);
+  --gradient-dark:  linear-gradient(135deg, #1a1d23 0%, #14141d 100%);
+
+  /* ===== TRANSIÇÕES ===== */
+  --t-fast:   150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --t-base:   250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --t-slow:   400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --t-bounce: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ===== Z-INDEX SCALE ===== */
+  --z-base:    1;
+  --z-dropdown: 100;
+  --z-header:  500;
+  --z-overlay: 800;
+  --z-modal:   900;
+  --z-fab:     950;
+  --z-toast:   1000;
+
+  /* ===== LAYOUT ===== */
+  --container-max:    1200px;
+  --container-narrow: 960px;
+  --sidebar-w:        240px;
+  --topbar-h:         68px;
+  --header-h:         72px;
+
+  /* ===== BREAKPOINTS (referência via JS) ===== */
+  --bp-mobile:  480px;
+  --bp-tablet:  768px;
+  --bp-desktop: 1024px;
+  --bp-wide:    1440px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-text-1:   #e2e8f0;
+  --color-text-2:   #cbd5e1;
+  --color-text-3:   #94a3b8;
+
+  --color-detail-1: #e2e8f0;
+  --color-detail-2: #1f2533;
+  --color-detail-3: rgba(97, 23, 196, 0.22);
+
+  --color-bg:       #0f1117;
+  --color-bg-alt:   #151a24;
+  --color-bg-soft:  #111827;
+  --color-bg-dark:  #0b0d12;
+
+  --color-border:         #263041;
+  --color-border-strong:  #334155;
+
+  --color-primary-soft:   rgba(97, 23, 196, 0.24);
+  --color-secondary-soft: rgba(33, 168, 228, 0.22);
+  --color-success-soft:   rgba(22, 163, 74, 0.22);
+  --color-warning-soft:   rgba(245, 158, 11, 0.24);
+  --color-danger-soft:    rgba(220, 38, 38, 0.22);
+  --color-info-soft:      rgba(33, 168, 228, 0.22);
+}
